@@ -1,9 +1,9 @@
 {
   "source": "https://www.cme.sr/",
   "rate_type": "USD cash selling rate",
-  "base_rate": 37.4,
+  "base_rate": 37.55,
   "markup_srd_per_usd": 1.25,
-  "shop_rate": 38.65,
+  "shop_rate": 38.8,
   "source_date": "2026-11-28",
-  "fetched_at": "2026-11-28T10:20:57.129436+00:00"
+  "fetched_at": "2026-11-28T18:54:28.803073+00:00"
 }
