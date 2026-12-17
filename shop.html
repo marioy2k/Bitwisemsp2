@@ -70,6 +70,7 @@
 .store-column .product_order:disabled {background:#626d7c;cursor:default}
 .store-desc {white-space:pre-line}
 .store-line {padding:14px 0;border-top:1px solid #d8e3eb}
+#order-result {padding:18px;background:#e5f6ef;color:#164832;font-weight:600;border-radius:10px;overflow-wrap:anywhere}
 .store-line strong {display:block;margin-bottom:8px}
 .store-line button {margin-left:8px}
 .store-line input {width:84px}
@@ -124,10 +125,10 @@
 
   <!-- service section -->
 
-  <section class="shop_section layout_padding"><div class="container"><div class="shop_heading"><h1>Shop</h1><a class="cart_shortcut" href="#cart"><i class="fa fa-shopping-cart" aria-hidden="true"></i> Cart <span id="cart-count" aria-live="polite">0</span></a></div><p class="shop_intro">Browse our products and email us to place an order.</p><div class="shop_filters"><div><label for="product-search">Search products</label><input id="product-search" type="search" placeholder="Search by name or description…"></div><div><label for="product-category">Category</label><select id="product-category"><option value="all">All categories</option><option value="switches">Network Switches</option><option value="cabling">Network Cabling</option><option value="cctv">CCTV &amp; Security</option><option value="software">Software &amp; Licenses</option></select></div></div><div id="store-status" role="status">Checking availability…</div><p id="search-results" role="status" aria-live="polite"></p><div class="row"></div></div></section>
+  <section class="shop_section layout_padding"><div class="container"><div class="shop_heading"><h1>Shop</h1><a class="cart_shortcut" href="#cart"><i class="fa fa-shopping-cart" aria-hidden="true"></i> Cart <span id="cart-count" aria-live="polite">0</span></a></div><p class="shop_intro">Place your order here to reserve available products for 24 hours.</p><div class="shop_filters"><div><label for="product-search">Search products</label><input id="product-search" type="search" placeholder="Search by name or description…"></div><div><label for="product-category">Category</label><select id="product-category"><option value="all">All categories</option><option value="switches">Network Switches</option><option value="cabling">Network Cabling</option><option value="cctv">CCTV &amp; Security</option><option value="software">Software &amp; Licenses</option></select></div></div><div id="store-status" role="status">Checking availability…</div><p id="search-results" role="status" aria-live="polite"></p><div class="row"></div></div></section>
 
 
-<section class="container cart_panel" id="cart"><h2>Your cart</h2><p id="cart-empty">Your cart is empty.</p><div id="cart-items" hidden><div id="store-cart"></div><hr><label for="fulfilment">Pickup or delivery</label><select id="fulfilment"><option value="pickup">Pickup — free</option><option value="delivery">Delivery within Paramaribo — US$15</option></select><p><label><input id="installation" type="checkbox"> Request configuration / installation — price on request</label></p><label for="currency">Payment currency</label><select id="currency"><option value="USD">USD</option><option value="SRD">SRD</option></select><p id="cart-total" class="product_price"></p><p id="payment-note"></p><form id="customer-details"><h3>Your details</h3><label for="customer-name">Full name</label><input id="customer-name" name="name" autocomplete="name" maxlength="120" required><label for="customer-phone">Phone number</label><input id="customer-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" required><div id="delivery-fields" hidden><label for="customer-address">Delivery address in Paramaribo</label><textarea id="customer-address" name="address" autocomplete="street-address" rows="3" maxlength="500"></textarea><label for="delivery-notes">Delivery instructions (optional)</label><textarea id="delivery-notes" name="instructions" rows="2" maxlength="500"></textarea></div><p>Continuing opens an email draft with your order and contact details.</p></form><h3>Bank transfer details</h3><table class="bank_table"><thead><tr><th>Bank</th><th>USD account</th><th>SRD account</th></tr></thead><tbody><tr><td>Finabank</td><td>1001560618</td><td>1001531267</td></tr><tr><td>Harkrinbank</td><td>208655197</td><td>209973168</td></tr><tr><td>DSB</td><td>3972860</td><td>9929592</td></tr></tbody></table><p>Use the account matching your payment currency. For SRD payments, use the SRD total shown above. If unavailable, confirm the amount with us before transferring. For configuration or installation, request the complete quote before payment.</p><p>Confirm availability and the account holder with us before transferring. Bitwise MSP will confirm your order and payment by email. Attach your transfer receipt to your email after payment.</p><button class="product_order" type="submit" form="customer-details">Continue by email</button></div><p id="cart-status" role="status" aria-live="polite"></p></section>
+<section class="container cart_panel" id="cart"><h2>Your cart</h2><p id="order-result" role="status" hidden></p><p id="cart-empty">Your cart is empty.</p><div id="cart-items" hidden><div id="store-cart"></div><hr><label for="fulfilment">Pickup or delivery</label><select id="fulfilment"><option value="pickup">Pickup — free</option><option value="delivery">Delivery within Paramaribo — US$15</option></select><p><label><input id="installation" type="checkbox"> Request configuration / installation — price on request</label></p><label for="currency">Payment currency</label><select id="currency"><option value="USD">USD</option><option value="SRD">SRD</option></select><p id="cart-total" class="product_price"></p><p id="payment-note"></p><form id="customer-details" method="post"><h3>Your details</h3><label for="customer-name">Full name</label><input id="customer-name" name="name" autocomplete="name" maxlength="120" required><label for="customer-email">Email address</label><input id="customer-email" name="email" type="email" maxlength="160" autocomplete="email" required><label for="customer-phone">Phone number</label><input id="customer-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" required><div id="delivery-fields" hidden><label for="customer-address">Delivery address in Paramaribo</label><textarea id="customer-address" name="address" autocomplete="street-address" rows="3" maxlength="400"></textarea><label for="delivery-notes">Delivery instructions (optional)</label><textarea id="delivery-notes" name="instructions" rows="2" maxlength="500"></textarea></div><p>Your order and contact details go directly to Bitwise MSP. Orders are invoiced in USD. We will confirm any SRD payment amount and installation quote separately.</p></form><h3>Bank transfer details</h3><table class="bank_table"><thead><tr><th>Bank</th><th>USD account</th><th>SRD account</th></tr></thead><tbody><tr><td>Finabank</td><td>1001560618</td><td>1001531267</td></tr><tr><td>Harkrinbank</td><td>208655197</td><td>209973168</td></tr><tr><td>DSB</td><td>3972860</td><td>9929592</td></tr></tbody></table><p>Do not transfer funds until Bitwise MSP confirms your order, total and bank account.</p><p>Payment is not collected on this website.</p><button class="product_order" type="submit" form="customer-details" id="place-order">Place order &amp; reserve</button></div><p id="cart-status" role="status" aria-live="polite"></p></section>
   <!-- info section -->
 
   
@@ -246,7 +247,7 @@
 
 <script>
 (function(){
-var f=document.getElementById('fulfilment'), i=document.getElementById('installation'), cur=document.getElementById('currency'), rate=null, checkoutUrl="";
+var f=document.getElementById('fulfilment'), i=document.getElementById('installation'), cur=document.getElementById('currency'), rate=null;
 const store = (() => {
   const host='https://crm2.bitwisesr.com';
   const categories={switches:'Network Switches',cabling:'Network Cabling',cctv:'CCTV & Security',software:'Software & Licenses',wifi:'Wi-Fi & Routers',computers:'Computers',accessories:'Accessories',services:'Services',other:'Other'};
@@ -375,9 +376,11 @@ const store = (() => {
       return false;
     }finally{clearTimeout(timer)}
   }
-  return {load,basket,count:()=>selected().reduce((n,p)=>n+p.qty,0),
+  return {load,basket,items:()=>selected().map(p=>({key:p.key,version:p.version,qty:p.qty})),
+    clear:()=>{for(const item of products.values())item.qty=0;update()},
+    count:()=>selected().reduce((n,p)=>n+p.qty,0),
     subtotal:()=>selected().reduce((n,p)=>n+p.qty*p.price,0)/100,
-    lines:()=>selected().map(p=>p.qty+' x '+p.title+' at '+price(p)).join(String.fromCharCode(10))};
+    };
 })();
 
 function validRate(r){
@@ -394,8 +397,7 @@ document.getElementById('cart-items').hidden=store.count()===0;
 var fee=f.value==='delivery'?15:0,total=store.subtotal()+fee, active=rate&&validRate(rate), srd=active?(Math.round(total*rate.shop_rate*100)/100).toFixed(2):null;
 document.getElementById('cart-total').textContent='Total: USD '+total.toFixed(2)+(cur.value==='SRD'?(active?' / SRD '+srd:' / SRD total on request'):'')+(i.checked?' + installation quote':'');
 document.getElementById('payment-note').textContent=i.checked?'Request the full quote before payment.':cur.value==='SRD'&&!active?'Confirm the SRD total before payment.':'Confirm availability before your bank transfer.';
-var message=['Hi Bitwise MSP, I would like to order:',store.lines(),fee?'Delivery within Paramaribo: USD 15':'Pickup: free','Total: USD '+total.toFixed(2),'Currency: '+cur.value,i.checked?'Please quote configuration / installation.':'No installation requested.',cur.value==='SRD'?(active?'Payment total: SRD '+srd:'Please confirm the SRD total.'):'Payment by USD bank transfer.','Please confirm availability and account holder. I will attach my transfer receipt after payment.'].filter(Boolean).join(String.fromCharCode(10));
-checkoutUrl='mailto:info@bitwisesr.com?subject='+encodeURIComponent('Bitwise MSP shop order')+'&body='+encodeURIComponent(message);
+
 }
 [f,i,cur].forEach(function(e){e.onchange=render;});
 async function refreshRate(){
@@ -406,27 +408,60 @@ if(!response.ok)throw new Error('Rate unavailable');
 var data=await response.json();if(!validRate(data))throw new Error('Invalid or stale rate');rate=data;
 }catch(e){rate=null;}finally{clearTimeout(timeout);render();}
 }
-document.getElementById('customer-details').addEventListener('submit',async function(event){
-event.preventDefault();
-if(store.count()<1)return;
-var form=this;
-['customer-name','customer-phone','customer-address'].forEach(function(id){var field=document.getElementById(id);field.setCustomValidity(field.required&&!field.value.trim()?'Please complete this field.':'');});
-if(!form.reportValidity()||form.dataset.checking)return;
-var prior=store.basket();
-form.dataset.checking='1';
-var available=await store.load();
-delete form.dataset.checking;
-if(!available||prior!==store.basket()){
-  document.getElementById('cart-status').textContent=available?'Your cart changed. Please review it and try again.':'Stock check failed. Please try again.';
-  return;
-}
-if(!form.reportValidity())return;
-render();
-var details=['Customer: '+document.getElementById('customer-name').value.trim(),'Phone: '+document.getElementById('customer-phone').value.trim()];
-if(f.value==='delivery'){details.push('Delivery address: '+document.getElementById('customer-address').value.trim());var notes=document.getElementById('delivery-notes').value.trim();if(notes)details.push('Delivery instructions: '+notes);}
-window.location.href=checkoutUrl+encodeURIComponent(String.fromCharCode(10)+details.join(String.fromCharCode(10)));
+const orderForm=document.getElementById('customer-details');
+const submitOrder=document.getElementById('place-order'),result=document.getElementById('order-result');
+let attempt=null;
+orderForm.addEventListener('submit',async function(event){
+  event.preventDefault();
+  if(!store.count()||submitOrder.disabled||!this.reportValidity())return;
+  const buttonText=submitOrder.textContent;
+  submitOrder.disabled=true;
+  submitOrder.textContent='Reserving…';
+  result.hidden=false;
+  result.textContent='Checking availability…';
+  const show=message=>{result.textContent=message;result.scrollIntoView({block:'center'})};
+  let timer;
+  try{
+    const prior=store.basket();
+    if(!await store.load()||prior!==store.basket()){
+      show('Availability or price changed. Please check your cart before trying again.');
+      return;
+    }
+    const value=id=>document.getElementById(id).value.trim();
+    const order={name:value('customer-name'),phone:value('customer-phone'),email:value('customer-email'),
+      fulfilment:f.value,address:f.value==='delivery'?value('customer-address'):'',
+      notes:f.value==='delivery'?value('delivery-notes'):'',install:i.checked,currency:cur.value,
+      total:Math.round(store.subtotal()*100)+(f.value==='delivery'?1500:0),items:store.items()};
+    const fingerprint=JSON.stringify(order);
+    if(attempt?.fingerprint!==fingerprint){
+      attempt={fingerprint,token:crypto.randomUUID().replaceAll('-','')};
+    }
+    const controller=new AbortController();
+    timer=setTimeout(()=>controller.abort(),15000);
+    const response=await fetch('https://crm2.bitwisesr.com/shop/orders',{
+      method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',
+      body:JSON.stringify({...order,token:attempt.token}),signal:controller.signal
+    });
+    const data=await response.json();
+    if(!response.ok||!data.number){
+      show(data.error||'Order not confirmed. Please contact Bitwise MSP.');
+      await store.load();return;
+    }
+    attempt=null;
+    orderForm.reset();
+    store.clear();
+    show('Order '+data.number+' received · USD '+(data.total/100).toFixed(2)+'. '+
+      (data.status==='invoiced'?'Already invoiced.':'Reserved until '+new Date(data.expires*1000).toLocaleString()+'. ')+
+      'Save this number. Wait for confirmation from Bitwise MSP before paying.');
+    await store.load();
+  }catch(e){
+    show('Unable to verify your order. Retry with the same details or contact Bitwise MSP before paying.');
+  }finally{
+    clearTimeout(timer);
+    submitOrder.disabled=false;
+    submitOrder.textContent=buttonText;
+  }
 });
-document.querySelectorAll('#customer-details input, #customer-details textarea').forEach(function(field){field.addEventListener('input',function(){field.setCustomValidity('');});});
 render();store.load();
 setInterval(()=>{if(!document.hidden)store.load()},30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)store.load()});
